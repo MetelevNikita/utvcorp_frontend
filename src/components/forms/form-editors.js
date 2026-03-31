@@ -101,6 +101,7 @@ const timestamp = newDate.getTime()
   const getAllYougileData = async () => {
 
     const companyId = await getYGCompany(1)
+    console.log(companyId, 'companyId')
     const key = await getYGKey(companyId)
     setYouGileKey(key[0].key)
 
@@ -109,6 +110,8 @@ const timestamp = newDate.getTime()
 
 
   }
+
+
 
 
 
@@ -131,6 +134,7 @@ const fetchDesk = async (keyEdit) => {
     }
 
     const data = await responce.json()
+    console.log(data, 'data')
     setColums(data)
 
 

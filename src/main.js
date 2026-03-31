@@ -2,7 +2,7 @@ import './main.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 
 
-import { Col, Row } from 'react-bootstrap'
+import { Container, Col, Row } from 'react-bootstrap'
 import { useNavigate } from 'react-router-dom'
 
 
@@ -77,14 +77,6 @@ const Main = ({isAuth, authEmailLog}) => {
   const authLogin = sessionStorage.getItem('email')
 
 
-  useEffect(() => {
-    if (authLogin === null) {
-      return navigate('/')
-    }
-  }, [])
-
-
-
   const submitMenu = (e) => {
 
     setMenuTitle(e.target.value)
@@ -100,8 +92,10 @@ const Main = ({isAuth, authEmailLog}) => {
 
   return(
 
+    <Container>
+
       <Row className='d-flex justify-content-center'>
-        <Col sm={6} xs={12} className='d-flex flex-column'>
+        <Col sm={8} xs={12} className='d-flex flex-column'>
 
             <Col className='mt-3 mb-3' style={{marginLeft: '10px', marginRight: '10px'}}>
 
@@ -119,16 +113,29 @@ const Main = ({isAuth, authEmailLog}) => {
 
             <Col md={5} sm={12} xs={12} className='d-flex flex-column justify-content-center align-items-center'>
 
-            <Link to={`schedule`} value={'операторский отдел'} onClick={submitMenu}><MenuButon style={{width: '300px'}} className="menu-button" value={'операторский отдел'} link={{menuTitle, setMenuTitle}}>{<UiCameraSvg className='logo-color'/>}{'операторский отдел'}</MenuButon></Link>
-            <Link to={`design`} value={'операторский отдел'}><MenuButon style={{width: '300px'}} className="menu-button" value={'отдел дизайна'}  onClick={submitMenu}>{<UiDesignSvg className='logo-color'/>}{'отдел дизайна'}</MenuButon></Link>
+            <Link
+              to={`schedule?direction=schedule`}
+              value={'операторский отдел'}
+              onClick={submitMenu}>
+                  <MenuButon
+                    style={{width: '300px'}}
+                    className="menu-button"
+                    value={'операторский отдел'}
+                    link={{menuTitle, setMenuTitle}}>
+                      {<UiCameraSvg className='logo-color'/>}
+                      {'операторский отдел'}
+                  </MenuButon>
+            </Link>
+            
+            <Link to={`design?direction=design`} value={'операторский отдел'}><MenuButon style={{width: '300px'}} className="menu-button" value={'отдел дизайна'}  onClick={submitMenu}>{<UiDesignSvg className='logo-color'/>}{'отдел дизайна'}</MenuButon></Link>
 
             </Col>
 
 
             <Col md={5} sm={12} xs={12} className='d-flex flex-column justify-content-center align-items-center'>
 
-            <Link to={`editing`} value={'операторский отдел'}><MenuButon style={{width: '300px'}} className="menu-button" value={'отдел видеомонтажа'} onClick={submitMenu}> {<UiEditingSvg className='logo-color'/>}{'отдел видеомонтажа'}</MenuButon></Link>
-            <Link to={`technical`} value={'операторский отдел'}><MenuButon style={{width: '300px'}} className="menu-button" value={'технический отдел'} onClick={submitMenu}> {<UiTechSvg className='logo-color'/>}{'технический отдел'}</MenuButon></Link>
+            <Link to={`editing?direction=editing`} value={'операторский отдел'}><MenuButon style={{width: '300px'}} className="menu-button" value={'отдел видеомонтажа'} onClick={submitMenu}> {<UiEditingSvg className='logo-color'/>}{'отдел видеомонтажа'}</MenuButon></Link>
+            <Link to={`technical?direction=technical`} value={'операторский отдел'}><MenuButon style={{width: '300px'}} className="menu-button" value={'технический отдел'} onClick={submitMenu}> {<UiTechSvg className='logo-color'/>}{'технический отдел'}</MenuButon></Link>
 
           </Col>
 
@@ -172,6 +179,9 @@ const Main = ({isAuth, authEmailLog}) => {
 
         </Col>
       </Row>
+
+
+    </Container>
 
 
 

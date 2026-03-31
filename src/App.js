@@ -1,17 +1,7 @@
 import { Routes, Route } from 'react-router'
 import './App.css'
-import { useEffect, useState, createContext } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-
-// redux
-
-import { useSelector, useDispatch } from 'react-redux'
-import { createUser, getUsers} from './store/userSlice'
-
-// firebase
-
-import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth'
-
 
 // components
 
@@ -25,23 +15,12 @@ import ModalPageAuth from './components/modalpage/Modal-page-auth'
 import dislike from './asset/dislike.svg'
 import like from './asset/like.svg'
 
+// fn
 
 
 const App = () => {
 
   const navigate = useNavigate()
-
-  // redux
-
-  const users = useSelector(state => state.users.users)
-  const dispatch = useDispatch()
-
-
-
-  useEffect (() => {
-    dispatch(getUsers())
-
-  }, [])
 
   const [auth, setAuth] = useState(false)
   const [modalAuth, setModalAuth] = useState(true)
@@ -51,92 +30,14 @@ const App = () => {
   const [authEmail, setAuthEmail] = useState('')
 
 
-
-
-  const [registrationUser, setRegistrationUser] = useState({
-    email: '',
-    password: '',
-    repeatPassword: '',
-    name: '',
-    lastName: '',
-    tgId: ''
-  })
-
-
-  const createNewUser = () => {
-
-
-      if(registrationUser.email === '' || registrationUser.password === '' || registrationUser.name === '' || registrationUser.lastName === '' || registrationUser.tgId === '') {
-
-        setModalAuth(false)
-        return
-      }
-
-
-      if(registrationUser.password !== registrationUser.repeatPassword) {
-        setModalPassAuth(false)
-
-        setRegistrationUser({
-          password: '',
-          repeatPassword: '',
-        })
-
-
-        return
-      }
-
-
-       users.filter((item) => {
-        if(item.email === registrationUser.email) {
-          setModalPassRepeat(false)
-          return
-        } else {
-          return false
-        }
-      })
-
-      const auth = getAuth()
-      createUserWithEmailAndPassword(auth, registrationUser.email, registrationUser.password)
-      .then((userCredential) => {
-        const user = userCredential.user
-        console.log(user)
-        setAuthOk(false)
-
-        dispatch(createUser(registrationUser))
-        setRegistrationUser({
-          email: '',
-          password: '',
-          name: '',
-          lastName: '',
-          tgId: ''
-        })
-
-        if(authOk === true) {
-          navigate('/')
-
-        }
-      })
-      .catch((error) => {
-        const errorCode = error.code
-        const errorMessage = error.message
-        console.log(errorCode, errorMessage)
-
-      })
-
-  }
-
-
-
-
-
   return(
 
 
     <>
     <Routes>
 
-      <Route path={'/'} element={<LoginPage authEmailLog={{authEmail, setAuthEmail}}  isAuth={{auth, setAuth}}></LoginPage>}></Route>
-      <Route path='/registration' element={<Registration registration={{registrationUser, setRegistrationUser}} newUser={createNewUser}></Registration>}></Route>
+      <Route path={'/'} element={<LoginPage isAuth={{auth, setAuth}}></LoginPage>}></Route>
+      <Route path='/registration' element={<Registration />}></Route>
       <Route path={'/main/*'} element={<Main authEmailLog={{authEmail, setAuthEmail}} isAuth={{auth, setAuth}}></Main>}></Route>
 
     </Routes>

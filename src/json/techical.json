@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "type": "text",
+    "title": "Название",
+    "placeholder": "Введите название",
+    "value": "title"
+  },
+  {
+    "id": 2,
+    "type": "select",
+    "title": "Направление",
+    "placeholder": "Направление",
+    "value": "direction",
+    "select": [
+      {
+        "id": 1,
+        "label": "Уфанет",
+        "value": "ufanet"
+      },
+      {
+        "id": 2,
+        "label": "UTV",
+        "value": "utv_studio"
+      },
+      {
+        "id": 3,
+        "label": "Живи Активно",
+        "value": "live_activno"
+      },
+      {
+        "id": 4,
+        "label": "Продакшен",
+        "value": "Production"
+      }
+
+    ]
+  },
+  {
+    "id": 2,
+    "type": "text",
+    "title": "phone",
+    "placeholder": "Введите номер телефона",
+    "value": "phone"
+  },
+  {
+    "id": 3,
+    "type": "text",
+    "title": "Место проведения",
+    "placeholder": "Место проведения",
+    "value": "place"
+  },
+
+  {
+    "id": 4,
+    "type": "select",
+    "title": "Тип проекта",
+    "placeholder": "Тип проекта",
+    "value": "type",
+    "select": [
+      {
+        "id": 1,
+        "label": "Уфанет (внутренний)",
+        "value": "ufanet"
+      },
+      {
+        "id": 2,
+        "label": "UTV (студия)",
+        "value": "utv_studio"
+      },
+      {
+        "id": 3,
+        "label": "Коммерческий (студия)",
+        "value": "сommerce_studio"
+      },
+      {
+        "id": 4,
+        "label": "Коммерческий (студия)",
+        "value": "commerce_outside"
+      }
+
+    ]
+  },
+
+  {
+    "id": 6,
+    "type": "area",
+    "title": "Описание",
+    "placeholder": "Описание",
+    "value": "type"
+  },
+
+  {
+    "id": 7,
+    "type": "date",
+    "title": "Дата проведения",
+    "placeholder": "Дата проведения",
+    "value": "date"
+  }
+]
